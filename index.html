@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd/Even Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<!-- Changed background to match other files -->
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <!-- Removed the red border-t-4 -->
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Lab 2 Question 3</h1>
+
+        <!-- Input Section -->
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Enter the number you want to check:</label>
+                <!-- Changed focus ring to blue -->
+                <input type="text" id="numberInput" placeholder="e.g. 5, 10, or text"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+            </div>
+
+            <!-- Changed button color to blue -->
+            <button onclick="checkNumber()"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200">
+                Check Number
+            </button>
+        </div>
+
+        <!-- Output Section -->
+        <!-- Initial state is a neutral gray style -->
+        <div id="resultContainer" class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200 hidden">
+            <h3 class="font-bold text-gray-700 mb-2">Result:</h3>
+            <p id="outputText" class="text-lg text-gray-800 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function checkNumber() {
+            // 1. Get DOM elements
+            const inputElement = document.getElementById('numberInput');
+            const resultContainer = document.getElementById('resultContainer');
+            const outputText = document.getElementById('outputText');
+
+            // Get the raw string value
+            const rawInput = inputElement.value;
+
+            // 2. Reset UI to base state
+            resultContainer.classList.add('hidden');
+            outputText.className = "text-lg text-gray-800 font-medium";
+            resultContainer.className = "mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200 hidden";
+
+
+            // 3. Define Logic Variables
+            let resultMessage = "";
+            let isValidNumber = true;
+
+            // 4. Logic Check
+            // Condition A: Check if input is empty or NOT a number
+            if (rawInput.trim() === "" || isNaN(rawInput)) {
+                resultMessage = "Jollibee";
+                isValidNumber = false;
+            } else {
+                // It is a valid number, so parse it to an integer
+                const number = Number(rawInput);
+
+                // Condition B: Check Even
+                if (number % 2 === 0) {
+                    resultMessage = "Jolly";
+                }
+                // Condition C: Check Odd
+                else {
+                    resultMessage = "Bee";
+                }
+            }
+
+            // 5. Formatting the Output & Applying Styles
+            if (isValidNumber) {
+                // Valid Number Case: Use Blue theme for success/info
+                outputText.textContent = `${rawInput} -> ${resultMessage}`;
+
+                resultContainer.classList.remove('bg-gray-50', 'border-gray-200');
+                resultContainer.classList.add('bg-blue-50', 'border-blue-200');
+                outputText.classList.add("text-blue-800");
+
+            } else {
+                // Invalid Input Case ("Jollibee"): Use Red theme for error/attention
+                outputText.textContent = resultMessage;
+
+                resultContainer.classList.remove('bg-gray-50', 'border-gray-200');
+                resultContainer.classList.add('bg-red-50', 'border-red-200');
+                outputText.classList.add("text-red-800");
+            }
+
+            // Reveal result
+            resultContainer.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
